@@ -12,7 +12,7 @@ export async function saveReminderPreference(formData: FormData): Promise<{ enab
   const { data } = await auth.getSession();
   if (!data?.user) throw new Error("Sign in to change reminder settings.");
   const access = await getCareAccess();
-  if (!access || access.role !== "owner") throw new Error("Only the patient can change reminder settings.");
+  if (!access || (access.role !== "owner" && access.role !== "patient")) throw new Error("Only the patient can change reminder settings.");
   const enabled = String(formData.get("enabled")) === "true";
   const lead = Number(formData.get("leadMinutes"));
   if (![0, 5, 10, 15, 30].includes(lead)) throw new Error("Choose a valid reminder time.");
@@ -28,7 +28,7 @@ export async function saveReminderEmailPreference(formData: FormData): Promise<v
   const { data } = await auth.getSession();
   if (!data?.user?.email) throw new Error("Sign in with an email address to manage email reminders.");
   const access = await getCareAccess();
-  if (!access || access.role !== "owner") throw new Error("Only the patient can manage reminder emails.");
+  if (!access || (access.role !== "owner" && access.role !== "patient")) throw new Error("Only the patient can manage reminder emails.");
   const doseEmails = String(formData.get("doseEmails")) === "true";
   const expiryEmails = String(formData.get("expiryEmails")) === "true";
   const sql = getDatabase();
@@ -42,16 +42,16 @@ export async function savePushSubscription(subscription: { endpoint: string; key
   const { data } = await auth.getSession();
   if (!data?.user) throw new Error("Sign in to enable device reminders.");
   const access = await getCareAccess();
-  if (!access || access.role !== "owner") throw new Error("Only the patient can manage device reminders.");
+  if (!access || (access.role !== "owner" && access.role !== "patient")) throw new Error("Only the patient can manage device reminders.");
   const endpoint = String(subscription?.endpoint || "");
   const p256dh = String(subscription?.keys?.p256dh || "");
   const authKey = String(subscription?.keys?.auth || "");
   if (endpoint.length > 2048 || !endpoint.startsWith("https://") || p256dh.length > 256 || authKey.length > 256 || !p256dh || !authKey) throw new Error("The browser returned an invalid push subscription.");
   const sql = getDatabase();
   if (!sql) throw new Error("Database setup is not complete.");
-  await sql`INSERT INTO public.push_subscriptions (patient_user_id, household_profile_id, endpoint, p256dh, auth)
-    VALUES (${access.ownerId}::uuid, ${access.profileId}::uuid, ${endpoint}, ${p256dh}, ${authKey})
-    ON CONFLICT (endpoint, household_profile_id) DO UPDATE SET patient_user_id = EXCLUDED.patient_user_id, p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, last_seen_at = now()`;
+  await sql`INSERT INTO public.push_subscriptions (patient_user_id, household_profile_id, subscriber_user_id, endpoint, p256dh, auth)
+    VALUES (${access.ownerId}::uuid, ${access.profileId}::uuid, ${data.user.id}::uuid, ${endpoint}, ${p256dh}, ${authKey})
+    ON CONFLICT (endpoint, household_profile_id) DO UPDATE SET patient_user_id = EXCLUDED.patient_user_id, subscriber_user_id=EXCLUDED.subscriber_user_id, p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, last_seen_at = now()`;
   await sql`INSERT INTO public.medication_reminder_preferences(patient_user_id, household_profile_id, enabled, lead_minutes)
     VALUES (${access.ownerId}::uuid, ${access.profileId}::uuid, true, 0)
     ON CONFLICT (patient_user_id, household_profile_id) DO UPDATE SET enabled=true, updated_at=now()`;
@@ -61,11 +61,11 @@ export async function removePushSubscription(endpoint: string): Promise<{ keepDe
   const { data } = await auth.getSession();
   if (!data?.user) return { keepDeviceSubscription: true };
   const access = await getCareAccess();
-  if (!access || access.role !== "owner" || !endpoint.startsWith("https://") || endpoint.length > 2048) return { keepDeviceSubscription: true };
+  if (!access || (access.role !== "owner" && access.role !== "patient") || !endpoint.startsWith("https://") || endpoint.length > 2048) return { keepDeviceSubscription: true };
   const sql = getDatabase();
   if (!sql) return { keepDeviceSubscription: true };
-  await sql`DELETE FROM public.push_subscriptions WHERE patient_user_id = ${access.ownerId}::uuid AND household_profile_id=${access.profileId}::uuid AND endpoint = ${endpoint}`;
-  const [remaining] = await sql`SELECT count(*)::int AS total FROM public.push_subscriptions WHERE patient_user_id=${access.ownerId}::uuid AND endpoint=${endpoint}`;
+  await sql`DELETE FROM public.push_subscriptions WHERE patient_user_id = ${access.ownerId}::uuid AND household_profile_id=${access.profileId}::uuid AND subscriber_user_id=${data.user.id}::uuid AND endpoint = ${endpoint}`;
+  const [remaining] = await sql`SELECT count(*)::int AS total FROM public.push_subscriptions WHERE endpoint=${endpoint}`;
   return { keepDeviceSubscription: Number(remaining?.total || 0) > 0 };
 }
 
@@ -219,15 +219,15 @@ export async function reportDose(_previousState: CareActionState, formData: Form
   const { data: session } = await auth.getSession();
   if (!session?.user) return { error: "Your session expired. Sign in again before reporting a dose." };
   const access = await getCareAccess();
-  if (!access || (access.role !== "owner" && (access.role !== "secondary_caregiver" || !access.scopes.has("confirmations") || !access.scopes.has("schedule")))) return { error: "Dose reporting requires permission to view both the medicine schedule and dose reports." };
+  if (!access || (access.role !== "owner" && (!access.scopes.has("confirmations") || !access.scopes.has("schedule")))) return { error: "Dose reporting requires permission to view both the medicine schedule and dose reports." };
   const doseEventId = String(formData.get("doseEventId") || "");
   const status = String(formData.get("status") || "");
   const reporterType = String(formData.get("reporterType") || "");
   const helperName = String(formData.get("helperName") || "").trim().replace(/\s+/g, " ");
-  const caregiverActor = access.role === "secondary_caregiver";
-  if (!caregiverActor && (!["patient", "helper"].includes(reporterType) || helperName.length > 60 || (reporterType === "patient" && helperName))) return { error: "Choose who is recording this report." };
+  const accountMember = access.role !== "owner";
+  if (!accountMember && (!["patient", "helper"].includes(reporterType) || helperName.length > 60 || (reporterType === "patient" && helperName))) return { error: "Choose who is recording this report." };
   const accountName = String(session.user.name || session.user.email || "Verified caregiver").trim().slice(0, 60);
-  const reporterLabel = caregiverActor ? `Caregiver: ${accountName}` : reporterType === "helper" ? (helperName ? `Family helper: ${helperName}` : "Family helper") : "Patient";
+  const reporterLabel = accountMember ? (access.role === "patient" ? `Patient: ${accountName}` : `${access.role === "secondary_caregiver" ? "Family helper" : "Family member"}: ${accountName}`) : reporterType === "helper" ? (helperName ? `Family helper: ${helperName}` : "Family helper") : "Patient";
   if (!/^[0-9a-f-]{36}$/i.test(doseEventId) || !["reported_taken", "reported_not_taken"].includes(status)) return { error: "That dose report is invalid. Refresh the care plan and try again." };
   const sql = getDatabase();
   if (!sql) return { error: "We could not save this report. Please ask your family helper to check the connection and try again. The dose is still unconfirmed." };
@@ -247,16 +247,16 @@ export async function correctDoseReport(_previousState: CareActionState, formDat
   const { data: session } = await auth.getSession();
   if (!session?.user) return { error: "Your session expired. Sign in again before correcting a dose report." };
   const access = await getCareAccess();
-  if (!access || (access.role !== "owner" && (access.role !== "secondary_caregiver" || !access.scopes.has("confirmations") || !access.scopes.has("schedule")))) return { error: "Dose report corrections require permission to view both the medicine schedule and dose reports." };
+  if (!access || (access.role !== "owner" && (!access.scopes.has("confirmations") || !access.scopes.has("schedule")))) return { error: "Dose report corrections require permission to view both the medicine schedule and dose reports." };
   const doseEventId = String(formData.get("doseEventId") || "");
   const status = String(formData.get("status") || "");
   const reporterType = String(formData.get("reporterType") || "");
   const helperName = String(formData.get("helperName") || "").trim().replace(/\s+/g, " ");
   if (!/^[0-9a-f-]{36}$/i.test(doseEventId) || !["reported_taken", "reported_not_taken"].includes(status)) return { error: "Choose a valid corrected report." };
-  const caregiverActor = access.role === "secondary_caregiver";
-  if (!caregiverActor && (!["patient", "helper"].includes(reporterType) || helperName.length > 60 || (reporterType === "patient" && helperName))) return { error: "Choose who is correcting this report." };
+  const accountMember = access.role !== "owner";
+  if (!accountMember && (!["patient", "helper"].includes(reporterType) || helperName.length > 60 || (reporterType === "patient" && helperName))) return { error: "Choose who is correcting this report." };
   const accountName = String(session.user.name || session.user.email || "Verified caregiver").trim().slice(0, 60);
-  const label = caregiverActor ? `Caregiver: ${accountName}` : reporterType === "helper" ? (helperName ? `Family helper: ${helperName}` : "Family helper") : "Patient";
+  const label = accountMember ? (access.role === "patient" ? `Patient: ${accountName}` : `${access.role === "secondary_caregiver" ? "Family helper" : "Family member"}: ${accountName}`) : reporterType === "helper" ? (helperName ? `Family helper: ${helperName}` : "Family helper") : "Patient";
   const sql = getDatabase();
   if (!sql) return { error: "Dose report history is not ready. Please ask your family helper to check this later." };
   try {
