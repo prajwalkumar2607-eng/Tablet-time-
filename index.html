@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <meta name="description" content="Tablet Time helps families keep a clear view of a loved one's daily medication schedule." />
+    <title>Today · Tablet Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="medicine.css" />
+    <link rel="stylesheet" href="reminders.css" />
+    <link rel="stylesheet" href="followups.css" />
+    <link rel="stylesheet" href="stock.css" />
+    <link rel="stylesheet" href="appointments.css" />
+    <link rel="stylesheet" href="records.css" />
+    <link rel="stylesheet" href="activity.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#today" data-page="today" aria-label="Tablet Time home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="11" fill="currentColor"/><path d="M13 20h14M20 13v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <span>tablet<span class="brand-light">time</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#today" data-page="today" aria-label="Today" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9h17M8 13h3m2 0h3m-8 4h3"/></svg>
+            <span>Today</span><span class="nav-count">3</span>
+          </a>
+          <a class="nav-item" href="#medicines" data-page="medicines" aria-label="Medicines">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v14l-7-4-7 4v-14a2 2 0 0 1 2-2Z"/><path d="M9 9h6m-6 3h6"/></svg><span>Medicines</span><span class="nav-count" id="medicine-nav-count">3</span>
+          </a>
+          <a class="nav-item" href="#appointments" data-page="appointments" aria-label="Appointments">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9h17M8 13h3m2 0h3m-8 4h3"/></svg><span>Appointments</span>
+          </a>
+          <a class="nav-item" href="#records" data-page="records" aria-label="Medical records">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6m-6 3h6"/></svg><span>Medical records</span>
+          </a>
+          <a class="nav-item" href="#activity" data-page="activity" aria-label="Activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span>
+          </a>
+          <a class="nav-item" href="#family" data-page="family" aria-label="My family">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3 2.4-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.5a3 3 0 0 1 0 5.8m1.5 3.4c1.8.6 2.8 2 3 4.3"/></svg><span>My family</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="care-note">
+            <span class="care-note-icon" aria-hidden="true">✦</span>
+            <p>A little reminder can make a big difference.</p>
+            <span class="care-note-by">You’re doing great.</span>
+          </div>
+          <div class="profile-mini" aria-label="Signed in as Maya Sharma, family caregiver">
+            <span class="avatar avatar-small" aria-hidden="true">MS</span>
+            <span class="profile-copy"><strong>Maya Sharma</strong><small>Family caregiver</small></span>
+            <span class="more-dots" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>My family</span><span class="crumb-sep" aria-hidden="true">/</span><strong id="breadcrumb-current">Today</strong></div>
+          <div class="topbar-right">
+            <span class="demo-badge"><span aria-hidden="true"></span> Sample dashboard</span>
+            <button class="icon-button" id="notifications-button" type="button" aria-label="Set up browser reminders" title="Set up browser reminders">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-wrap" id="today">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow"><span class="sun-icon" aria-hidden="true">☀</span> <span id="today-date-text">SATURDAY, NOVEMBER 28</span></p>
+              <h1 id="page-title">Good morning, Maya <span aria-hidden="true">✦</span></h1>
+              <p class="welcome-subtitle">Here’s how Dad’s day is going.</p>
+            </div>
+            <div class="person-switch" aria-label="Viewing Arun Sharma's schedule">
+              <span class="avatar avatar-person" aria-hidden="true">AS</span>
+              <span><small>VIEWING</small><strong>Arun Sharma</strong></span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+            </div>
+          </section>
+
+          <section class="summary-grid" aria-label="Today's medication summary">
+            <article class="summary-card summary-progress">
+              <div class="summary-head"><span class="summary-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="summary-label">TODAY’S PROGRESS</span><span class="summary-menu" aria-hidden="true">···</span></div>
+              <div class="progress-content"><div><strong class="summary-number" id="progress-count">1<span> / 3</span></strong><p id="progress-caption">dose reported taken</p></div><div class="progress-ring" id="progress-ring" role="img" aria-label="One of three doses reported taken"><span id="progress-percent">33<small>%</small></span></div></div>
+              <div class="progress-track" aria-hidden="true"><span></span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-head"><span class="summary-icon lavender" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="summary-label">NEXT REMINDER</span><span class="summary-menu" aria-hidden="true">···</span></div>
+              <div class="next-time" id="next-time">1:00 <span>PM</span></div>
+              <p class="next-med" id="next-med"><span class="mini-pill" aria-hidden="true">●</span> Metformin · with lunch</p>
+              <div class="next-foot" id="next-foot"><span class="soft-dot"></span> In about 2 hours</div>
+            </article>
+            <article class="summary-card stock-card">
+              <div class="summary-head"><span class="summary-icon peach" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7.5h14v12H5zM8 7.5V5h8v2.5M9 11v5m6-5v5"/></svg></span><span class="summary-label">MEDICINE STOCK</span><span class="summary-menu" aria-hidden="true">···</span></div>
+              <div class="stock-line"><strong id="stock-summary">Looking good</strong><span class="stock-tag" id="stock-tag">All stocked</span></div>
+              <p class="stock-caption" id="stock-caption">No refills needed right now.</p>
+              <div class="stock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+          </section>
+
+          <section class="day-section" aria-labelledby="schedule-heading">
+            <div class="section-heading">
+              <div><h2 id="schedule-heading">Today’s schedule</h2><p id="schedule-summary">Three reminders planned for Arun today</p></div>
+              <div class="date-control" id="today-date-control" aria-label="Currently showing today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4m8-4v4M4 9h16"/></svg> Today <span id="today-date-short">Nov 28</span><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></div>
+            </div>
+            <div class="schedule-card">
+              <div class="schedule-row completed" hidden>
+                <div class="time-col"><strong>8:00</strong><span>AM</span></div>
+                <div class="timeline"><span class="timeline-dot done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span></div>
+                <div class="medicine-art art-peach" aria-hidden="true"><span class="capsule"><i></i></span></div>
+                <div class="medicine-info"><div class="medicine-title"><h3>Vitamin D3</h3><span class="status status-done"><span></span> Confirmed</span></div><p>1 capsule <span>·</span> After breakfast</p><small>Confirmed at 8:12 AM by Arun</small></div>
+                <span class="row-chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></span>
+              </div>
+              <div class="schedule-row upcoming" hidden>
+                <div class="time-col"><strong>1:00</strong><span>PM</span></div>
+                <div class="timeline"><span class="timeline-dot next"></span></div>
+                <div class="medicine-art art-blue" aria-hidden="true"><span class="capsule capsule-blue"><i></i></span></div>
+                <div class="medicine-info"><div class="medicine-title"><h3>Metformin</h3><span class="status status-upcoming"><span></span> Upcoming</span></div><p>500 mg <span>·</span> With lunch</p><small>Reminder scheduled for 1:00 PM</small></div>
+                <span class="row-chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></span>
+              </div>
+              <div class="schedule-row upcoming last-row" hidden>
+                <div class="time-col"><strong>8:00</strong><span>PM</span></div>
+                <div class="timeline"><span class="timeline-dot later"></span></div>
+                <div class="medicine-art art-lilac" aria-hidden="true"><span class="capsule capsule-lilac"><i></i></span></div>
+                <div class="medicine-info"><div class="medicine-title"><h3>Amlodipine</h3><span class="status status-upcoming"><span></span> Upcoming</span></div><p>5 mg <span>·</span> After dinner</p><small>Reminder scheduled for 8:00 PM</small></div>
+                <span class="row-chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></span>
+              </div>
+              <div id="dose-events"></div>
+              <div class="schedule-note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span>A report records what someone told you; it cannot verify ingestion. Browser alerts run only while this page stays open. Follow the prescriber’s instructions.</span></div>
+            </div>
+            <section class="reminder-history" aria-labelledby="reminder-history-title"><div><h3 id="reminder-history-title">Reminder activity</h3><p>Reports, snoozes, and browser alert deliveries for this preview.</p></div><div id="reminder-history" aria-live="polite"></div></section>
+            <section class="followup-panel" aria-labelledby="followup-title"><div class="followup-heading"><div><h3 id="followup-title">Unconfirmed-dose follow-up</h3><p>Choose how long to wait before the app shows a follow-up and alerts an authorized caregiver.</p></div><span class="preview-chip">Preview only</span></div><div class="followup-controls"><label class="grace-control" for="grace-period"><span>Grace period</span><select id="grace-period" class="text-input"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></label><label class="alert-toggle"><input id="caregiver-alert-toggle" type="checkbox" checked /><span><strong>Notify a caregiver when still unconfirmed</strong><small>Only family members with active caregiver access and consent can be selected.</small></span></label></div><fieldset class="recipient-fieldset"><legend>Caregiver recipients</legend><div id="caregiver-recipients" class="recipient-list"></div></fieldset><p class="followup-disclaimer" id="followup-state">Follow-up settings apply immediately while this preview page is open. No remote alert is sent.</p></section>
+            <section class="caregiver-alert-panel" aria-labelledby="caregiver-alert-title"><div class="followup-heading"><div><h3 id="caregiver-alert-title">Caregiver alert log</h3><p>Caregiver alerts generated by this preview and their acknowledgement status.</p></div><span class="alert-count" id="alert-count">0 alerts</span></div><div id="caregiver-alerts" aria-live="polite"></div></section>
+          </section>
+
+          <footer class="page-footer"><span class="footer-heart" aria-hidden="true">♥</span> Small steps, taken together. <span class="footer-separator">·</span> <span>Sample information for preview</span></footer>
+        </div>
+
+        <section class="family-view" id="family" aria-labelledby="family-title" hidden>
+          <div class="family-topline"><div><p class="eyebrow">YOUR PEOPLE, IN ONE PLACE</p><h1 id="family-title">Your care circle</h1><p class="welcome-subtitle">Manage patient details and choose what each family member can see.</p></div><button class="primary-button" type="button" id="invite-open"><span aria-hidden="true">＋</span> Invite family</button></div>
+          <div class="preview-note" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span><strong>Private preview.</strong> Changes and invitations are shown only in this browser session. No email is sent. Don’t enter real health information.</span></div>
+
+          <section class="family-patient-card" aria-labelledby="patient-card-title">
+            <div class="patient-avatar" aria-hidden="true">AS</div><div class="patient-main"><div class="patient-titleline"><h2 id="patient-card-title">Arun Sharma</h2><span class="patient-pill">Patient</span></div><p>Dad <span>·</span> Profile managed by Maya Sharma</p><div class="patient-details"><span><small>PREFERRED NAME</small><strong>Arun</strong></span><span><small>TIME ZONE</small><strong>Asia/Kolkata</strong></span></div></div><div class="patient-actions"><button class="secondary-button" type="button" id="profile-open">Edit profile</button><button class="text-button" type="button" id="sharing-open">Sharing &amp; consent <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></div>
+          </section>
+
+          <section class="consent-summary" aria-labelledby="consent-summary-title"><div class="consent-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h2 id="consent-summary-title">Arun’s sharing choices</h2><p id="consent-summary-text">Schedule, dose confirmations, and stock status are approved for sharing.</p></div><span class="consent-ok"><span></span> Consent on file</span></section>
+
+          <section class="members-section" aria-labelledby="members-title"><div class="members-heading"><div><h2 id="members-title">Family members</h2><p>Access is limited by each person’s role and Arun’s sharing choices.</p></div><span class="member-count" id="member-count">3 people</span></div><div class="member-list" id="member-list" aria-live="polite"></div></section>
+          <p class="family-footnote">In a live account, Arun’s consent and each person’s access would be stored securely and recorded in an access history.</p>
+        </section>
+
+        <section class="medicine-view" id="medicines" aria-labelledby="medicines-title" hidden>
+          <div class="medicine-page-heading"><div><p class="eyebrow">MEDICINE MANAGEMENT</p><h1 id="medicines-title">Arun’s medicines</h1><p class="welcome-subtitle">Keep the current, prescriber-provided details together.</p></div><button class="primary-button" type="button" id="medicine-add"><span aria-hidden="true">＋</span> Add medicine</button></div>
+          <div class="preview-note" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span><strong>Local preview.</strong> Changes stay in this browser session and update Today’s schedule while it remains open. Reminders stop when this page closes. Enter only instructions provided by a healthcare professional; this screen will not recommend or change a dose.</span></div>
+          <div class="medicine-list-toolbar"><div><h2>Medicine list</h2><p id="medicine-list-count">3 active medicines</p></div><div class="medicine-filters" role="group" aria-label="Filter medicine list"><button class="medicine-filter active" type="button" data-filter="active" aria-pressed="true">Active</button><button class="medicine-filter" type="button" data-filter="discontinued" aria-pressed="false">Discontinued</button></div></div>
+          <div class="medicine-list" id="medicine-list" aria-live="polite"></div>
+          <section class="stock-notifications" aria-labelledby="stock-notifications-title"><div class="stock-settings-heading"><div><h2 id="stock-notifications-title">Refill alerts</h2><p>Alerts are created when a medicine reaches its refill threshold. No message leaves this browser preview.</p></div><span class="preview-chip">Preview only</span></div><label class="alert-toggle stock-toggle"><input id="stock-alert-toggle" type="checkbox" checked /><span><strong>Notify an authorized caregiver about low stock</strong><small>Creates an in-preview alert only; requires active caregiver access and Arun’s stock sharing consent.</small></span></label><fieldset class="recipient-fieldset"><legend>Caregiver recipients</legend><div id="stock-recipients" class="recipient-list"></div></fieldset><div id="stock-alerts" aria-live="polite"></div></section>
+          <details class="stock-ledger"><summary>Stock activity <span id="stock-transaction-count">0 transactions</span></summary><div id="stock-transactions"></div></details>
+        </section>
+
+        <section class="appointment-view" id="appointments" aria-labelledby="appointments-title" hidden>
+          <div class="appointment-page-heading"><div><p class="eyebrow">CARE CALENDAR</p><h1 id="appointments-title">Appointments</h1><p class="welcome-subtitle">Keep visits, locations, and reminders together.</p></div><button class="primary-button" id="appointment-add" type="button"><span aria-hidden="true">＋</span> Add appointment</button></div>
+          <div class="preview-note" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span><strong>Local preview.</strong> Appointment details and reminder activity stay in this browser session. Reminders run only while this page remains open; no appointment alert is sent remotely.</span></div>
+          <div class="appointment-toolbar"><div><h2 id="appointment-list-title">Upcoming visits</h2><p id="appointment-list-summary">Appointments for Arun Sharma</p></div><div class="medicine-filters" role="group" aria-label="Filter appointments"><button class="medicine-filter active" type="button" data-appointment-filter="upcoming" aria-pressed="true">Upcoming</button><button class="medicine-filter" type="button" data-appointment-filter="history" aria-pressed="false">Past &amp; cancelled</button></div></div>
+          <div class="appointment-list" id="appointment-list" aria-live="polite"></div>
+          <section class="appointment-reminder-log" aria-labelledby="appointment-log-title"><div><h2 id="appointment-log-title">Appointment reminder activity</h2><p>Reminder times and delivery status for this browser preview.</p></div><div id="appointment-reminder-log" aria-live="polite"></div></section>
+        </section>
+
+        <section class="records-view" id="records" aria-labelledby="records-title" hidden>
+          <div class="records-heading"><div><p class="eyebrow">CARE DOCUMENTS</p><h1 id="records-title">Medical records</h1><p class="welcome-subtitle">Keep important reports and care documents together.</p></div><button class="primary-button" id="record-add" type="button"><span aria-hidden="true">＋</span> Add record</button></div>
+          <div class="preview-note" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span><strong>Private local preview.</strong> Records and attachments are held only in this open browser session. They are not encrypted, backed up, or sent to a care team. Use sample information only.</span></div>
+          <div class="records-toolbar"><label class="records-search"><span class="visually-hidden">Search medical records</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="record-search" type="search" placeholder="Search records or providers" autocomplete="off" /></label><label class="records-filter-label" for="record-category-filter">Category</label><select id="record-category-filter" class="text-input"><option value="all">All records</option><option>Lab result</option><option>Prescription</option><option>Visit summary</option><option>Imaging</option><option>Other</option></select></div>
+          <div class="records-summary"><div><h2 id="records-count">Your records</h2><p>Files and details added to this preview.</p></div><span class="preview-chip">Session only</span></div>
+          <div class="records-list" id="records-list" aria-live="polite"></div>
+        </section>
+
+        <section class="activity-view" id="activity" aria-labelledby="activity-title" hidden>
+          <div class="activity-heading"><div><p class="eyebrow">CARE HISTORY</p><h1 id="activity-title">Activity</h1><p class="welcome-subtitle">A timeline of updates made in this preview.</p></div><span class="preview-chip">Session only</span></div>
+          <div class="preview-note" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4m0-7h.01"/></svg><span><strong>Local activity log.</strong> This timeline exists only in the open browser session. It is not a verified medical record or an audit log, and it is not backed up.</span></div>
+          <div class="activity-toolbar"><div><h2 id="activity-count">Recent activity</h2><p>Reports what users entered or changed.</p></div></div>
+          <div class="activity-filters" role="group" aria-label="Filter activity"><button class="medicine-filter active" type="button" data-activity-filter="all" aria-pressed="true">All</button><button class="medicine-filter" type="button" data-activity-filter="Medication" aria-pressed="false">Medication</button><button class="medicine-filter" type="button" data-activity-filter="Stock" aria-pressed="false">Stock</button><button class="medicine-filter" type="button" data-activity-filter="Appointments" aria-pressed="false">Appointments</button><button class="medicine-filter" type="button" data-activity-filter="Records" aria-pressed="false">Records</button><button class="medicine-filter" type="button" data-activity-filter="Family &amp; consent" aria-pressed="false">Family &amp; consent</button></div>
+          <div id="activity-list" class="activity-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title"><form id="profile-form"><div class="dialog-header"><div><p class="eyebrow">PATIENT PROFILE</p><h2 id="profile-dialog-title">Edit Arun’s profile</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="patient-name">Full name</label><input class="text-input" id="patient-name" name="name" required maxlength="80" /><label class="field-label" for="patient-nickname">Preferred name</label><input class="text-input" id="patient-nickname" name="nickname" maxlength="40" /><label class="field-label" for="patient-relationship">Your relationship to Arun</label><select class="text-input" id="patient-relationship" name="relationship"><option>Dad</option><option>Mom</option><option>Spouse</option><option>Sibling</option><option>Other family member</option></select><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Save profile</button></div></form></dialog>
+
+    <dialog class="app-dialog" id="sharing-dialog" aria-labelledby="sharing-dialog-title"><form id="sharing-form"><div class="dialog-header"><div><p class="eyebrow">ARUN’S CHOICE</p><h2 id="sharing-dialog-title">Sharing &amp; consent</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><p class="dialog-intro">Choose what Arun has agreed to share with invited family members. You can update or withdraw consent at any time.</p><div class="consent-options"><label class="consent-option"><input type="checkbox" name="share" value="schedule" /><span><strong>Medication schedule</strong><small>Medicine names, times, and entered instructions</small></span></label><label class="consent-option"><input type="checkbox" name="share" value="confirmations" /><span><strong>Dose confirmation status</strong><small>Confirmed, pending, or reported not taken</small></span></label><label class="consent-option"><input type="checkbox" name="share" value="stock" /><span><strong>Medicine stock levels</strong><small>Quantities and low-stock status</small></span></label><label class="consent-option"><input type="checkbox" name="share" value="appointments" /><span><strong>Appointment details</strong><small>Visit date, time, provider, and location</small></span></label><label class="consent-option"><input type="checkbox" name="share" value="records" /><span><strong>Medical record details</strong><small>Record names, dates, categories, and providers (attachments excluded in this preview)</small></span></label></div><p class="dialog-hint">Only share information Arun has agreed to share. This preview does not store or transmit consent.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Save choices</button></div></form></dialog>
+
+    <dialog class="app-dialog" id="invite-dialog" aria-labelledby="invite-dialog-title"><form id="invite-form"><div class="dialog-header"><div><p class="eyebrow">ADD TO YOUR CARE CIRCLE</p><h2 id="invite-dialog-title">Invite family member</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="invite-name">Name</label><input class="text-input" id="invite-name" name="name" autocomplete="name" required maxlength="80" placeholder="e.g. Rohan Sharma" /><label class="field-label" for="invite-email">Email address</label><input class="text-input" id="invite-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com" /><label class="field-label" for="invite-role">Role</label><select class="text-input" id="invite-role" name="role"><option value="family">Family member · confirmation status</option><option value="secondary">Secondary caregiver · schedule and stock</option></select><div class="role-preview" id="role-preview">Can view dose confirmation status when Arun has consented.</div><p class="dialog-hint">This creates a sample pending invitation only. No email will be sent.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Add invitation</button></div></form></dialog>
+    <dialog class="app-dialog medicine-dialog" id="medicine-dialog" aria-labelledby="medicine-dialog-title"><form id="medicine-form"><div class="dialog-header"><div><p class="eyebrow">PRESCRIBER-PROVIDED DETAILS</p><h2 id="medicine-dialog-title">Add a medicine</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="medicine-name">Medicine name</label><input class="text-input" id="medicine-name" name="name" required maxlength="100" placeholder="Enter the name from the package" /><div class="form-columns"><div><label class="field-label" for="medicine-dose">Prescribed dose</label><input class="text-input" id="medicine-dose" name="dose" required maxlength="80" placeholder="e.g. 1 tablet" /></div><div><label class="field-label" for="medicine-stock">Stock quantity</label><input class="text-input" id="medicine-stock" name="stock" type="number" min="0" max="99999" step="1" required value="30" /></div></div><label class="field-label" for="medicine-instructions">Prescribed instructions</label><textarea class="text-input text-area" id="medicine-instructions" name="instructions" rows="2" maxlength="300" placeholder="Enter instructions exactly as prescribed"></textarea><div class="schedule-field-head"><span class="field-label">Schedule times</span><button class="add-time-button" type="button" id="add-time">＋ Add time</button></div><div class="schedule-inputs" id="schedule-inputs"></div><div class="form-columns"><div><label class="field-label" for="medicine-start">Start date</label><input class="text-input" id="medicine-start" name="start" type="date" required /></div><div><label class="field-label" for="medicine-end">End date <span class="optional-label">optional</span></label><input class="text-input" id="medicine-end" name="end" type="date" /></div></div><div class="form-columns"><div><label class="field-label" for="medicine-threshold">Refill threshold</label><input class="text-input" id="medicine-threshold" name="threshold" type="number" min="0" max="99999" step="1" required value="7" /></div><div><label class="field-label" for="medicine-units-per-dose">Stock units per dose</label><input class="text-input" id="medicine-units-per-dose" name="unitsPerDose" type="number" min="1" max="999" step="1" required value="1" /></div></div><div class="form-columns"><div class="photo-field"><label class="field-label" for="medicine-photo">Package photo <span class="optional-label">optional</span></label><input class="photo-input" id="medicine-photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" capture="environment" /><small>Image preview stays on this page.</small></div><div class="dose-units-note">Enter how many stock units one scheduled dose uses. This value is never inferred from the medicine name or dose text.</div></div><div class="photo-preview" id="photo-preview" hidden></div><p class="dialog-hint">Use only instructions provided by the prescriber. This preview never recommends or changes a dose. Browser reminders require permission and the page to remain open.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Save medicine</button></div></form></dialog>
+    <dialog class="app-dialog stock-dialog" id="stock-adjust-dialog" aria-labelledby="stock-adjust-title"><form id="stock-adjust-form"><div class="dialog-header"><div><p class="eyebrow">STOCK ADJUSTMENT</p><h2 id="stock-adjust-title">Adjust medicine stock</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><p class="stock-current" id="stock-current-label"></p><label class="field-label" for="stock-adjust-type">Adjustment type</label><select class="text-input" id="stock-adjust-type" name="type"><option value="refill">Add a refill</option><option value="count">Set counted quantity</option><option value="remove">Remove damaged or expired units</option></select><label class="field-label" for="stock-adjust-amount" id="stock-amount-label">Units received</label><input class="text-input" id="stock-adjust-amount" name="amount" type="number" min="1" max="99999" step="1" value="30" required /><p class="stock-adjust-hint" id="stock-adjust-hint"></p><label class="field-label" for="stock-adjust-reason">Reason</label><input class="text-input" id="stock-adjust-reason" name="reason" required maxlength="120" placeholder="e.g. Pharmacy refill, count correction" /><p class="dialog-hint">This action records a stock change only. It does not change medicine instructions or dosage.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" id="stock-adjust-save" type="submit">Save adjustment</button></div></form></dialog>
+    <dialog class="app-dialog appointment-dialog" id="appointment-dialog" aria-labelledby="appointment-dialog-title"><form id="appointment-form"><div class="dialog-header"><div><p class="eyebrow">ARUN’S CARE CALENDAR</p><h2 id="appointment-dialog-title">Add an appointment</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="appointment-provider">Doctor or provider</label><input class="text-input" id="appointment-provider" name="provider" required maxlength="100" placeholder="Enter the provider name" /><label class="field-label" for="appointment-clinic">Hospital or clinic <span class="optional-label">optional</span></label><input class="text-input" id="appointment-clinic" name="clinic" maxlength="120" placeholder="Clinic or hospital name" /><div class="form-columns"><div><label class="field-label" for="appointment-date">Date</label><input class="text-input" id="appointment-date" name="date" type="date" required /></div><div><label class="field-label" for="appointment-time">Time</label><input class="text-input" id="appointment-time" name="time" type="time" required /></div></div><label class="field-label" for="appointment-location">Location or address <span class="optional-label">optional</span></label><input class="text-input" id="appointment-location" name="location" maxlength="240" placeholder="Street, area, or meeting location" /><label class="field-label" for="appointment-notes">Notes <span class="optional-label">optional</span></label><textarea class="text-input text-area" id="appointment-notes" name="notes" rows="2" maxlength="500" placeholder="Details to remember or bring along"></textarea><label class="field-label" for="appointment-reminder">Reminder</label><select class="text-input" id="appointment-reminder" name="reminder"><option value="60">1 hour before</option><option value="1440">1 day before</option><option value="30">30 minutes before</option><option value="0">At appointment time</option><option value="none">No reminder</option></select><p class="dialog-hint">Appointment reminders run only while this preview is open. This form does not store or share appointment data.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Save appointment</button></div></form></dialog>
+    <dialog class="app-dialog record-dialog" id="record-dialog" aria-labelledby="record-dialog-title"><form id="record-form"><div class="dialog-header"><div><p class="eyebrow">PRIVATE CARE DOCUMENT</p><h2 id="record-dialog-title">Add a medical record</h2></div><button class="dialog-close" type="button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="record-title">Record name</label><input class="text-input" id="record-title" name="title" required maxlength="120" placeholder="e.g. Blood test results" /><div class="form-columns"><div><label class="field-label" for="record-category">Category</label><select class="text-input" id="record-category" name="category"><option>Lab result</option><option>Prescription</option><option>Visit summary</option><option>Imaging</option><option>Other</option></select></div><div><label class="field-label" for="record-date">Record date</label><input class="text-input" id="record-date" name="date" type="date" required /></div></div><label class="field-label" for="record-provider">Provider or clinic <span class="optional-label">optional</span></label><input class="text-input" id="record-provider" name="provider" maxlength="120" placeholder="Doctor, lab, or clinic" /><label class="field-label" for="record-notes">Notes <span class="optional-label">optional</span></label><textarea class="text-input text-area" id="record-notes" name="notes" rows="3" maxlength="500" placeholder="A short note to help find this record"></textarea><label class="field-label" for="record-file">Attach a file <span class="optional-label">optional</span></label><input class="text-input record-file-input" id="record-file" name="file" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" /><small class="record-file-help">PDF or image, up to 10 MB. Kept in memory for this session only.</small><p class="dialog-hint">This preview does not encrypt or back up medical documents. Do not use real patient records here.</p><div class="dialog-actions"><button class="secondary-button" type="button" data-close>Cancel</button><button class="primary-button" type="submit">Save record</button></div></form></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
+

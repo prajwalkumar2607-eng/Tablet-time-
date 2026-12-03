@@ -1,0 +1,10 @@
+"use client";
+import { useState } from "react";
+import { authClient } from "@/lib/auth/client";
+
+export function VerifyEmailForm({ email: initialEmail, returnTo }: { email: string; returnTo: string }) {
+ const [email,setEmail]=useState(initialEmail); const [otp,setOtp]=useState(""); const [sent,setSent]=useState(Boolean(initialEmail)); const [message,setMessage]=useState(""); const [pending,setPending]=useState(false);
+ async function send(e?:React.FormEvent){e?.preventDefault();setPending(true);setMessage("");try{const result=await authClient.emailOtp.sendVerificationOtp({email,type:"email-verification"});if(result.error){setMessage(result.error.message||"We could not send a code.");return;}setSent(true);setMessage("A verification code has been sent.");}catch{setMessage("We could not send a code right now.");}finally{setPending(false);}}
+ async function verify(e:React.FormEvent){e.preventDefault();setPending(true);setMessage("");try{const result=await authClient.emailOtp.verifyEmail({email,otp});if(result.error){setMessage(result.error.message||"That code could not be verified.");return;}window.location.assign(returnTo);}catch{setMessage("Verification is temporarily unavailable. Try again.");}finally{setPending(false);}}
+ return <>{!initialEmail&&<form className="auth-form" onSubmit={send}><label className="auth-field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><button className="auth-button" disabled={pending}>{pending?"Please wait…":"Send verification code"}</button></form>}{sent&&<form className="auth-form" onSubmit={verify}><label className="auth-field"><span>Verification code</span><input value={otp} onChange={e=>setOtp(e.target.value)} inputMode="numeric" autoComplete="one-time-code" required minLength={6} maxLength={8}/></label><button className="auth-button" disabled={pending}>{pending?"Please wait…":"Verify email"}</button></form>}{message&&<p role="status" className="auth-hint">{message}</p>}{sent&&<button type="button" className="text-button" onClick={()=>send()} disabled={pending}>Send a new code</button>}</>;
+}
